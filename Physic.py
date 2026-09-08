@@ -102,13 +102,6 @@ else:
     if remaining_time == 0:
         st.session_state.game_over = True
         st.error("⏰ หมดเวลาแล้ว!")
-    
-    # ----------------------------------------------------
-    #  เพิ่มส่วนนี้: ถ้าเกมยังไม่จบ ให้สั่งสั่งรอ 1 วินาที แล้ว rerun
-    # ----------------------------------------------------
-    elif not st.session_state.game_over:
-        time.sleep(1)
-        st.rerun()
 
     # ฟอร์มใส่คำตอบ
     with st.form("physics_choice_quiz"):
@@ -161,6 +154,11 @@ else:
             st.warning("😅 พยายามอีก")
         else:
             st.error("ตั้งใจทบทวนแล้วลองใหม่อีกครั้งนะ!")
+
+    # วนลูปอัปเดตเวลานับถอยหลังจริงทุกๆ 1 วินาที (เฉพาะช่วงเล่นเกมและยังไม่หมดเวลา)
+    elif not st.session_state.game_over:
+        time.sleep(1)
+        st.rerun()
 
     # ปุ่มเริ่มใหม่
     if st.button("เล่นใหม่อีกครั้ง 🔄"):
