@@ -7,7 +7,6 @@ st.set_page_config(
     page_title="เกมทายสูตรฟิสิกส์ การเคลื่อนที่แนวตรง", page_icon="⚡"
 )
 st.divider()
-st.write("จัดทำโดย เลขที่ 3,11,12,13 ม.4/9")
 
 # ข้อมูลสูตรฟิสิกส์ 5 ข้อ (พร้อมตัวเลือกหลอก)
 QUESTIONS = [
@@ -83,13 +82,15 @@ st.write(
     "เลือกสูตรฟิสิกส์ให้ถูกต้องครบทั้ง 5 ข้อ ภายในเวลา **1 นาที 7 วินาที**!"
 )
 
-# ปุ่มเริ่มเกม
+# หน้าแรก (ยังไม่ได้เริ่มเกม)
 if st.session_state.start_time is None:
+    st.write("จัดทำโดย เลขที่ 3,11,12,13 ม.4/9")  # แสดงเฉพาะหน้าแรก
     if st.button("เริ่มเล่นเกม! ⏱️", type="primary"):
         st.session_state.start_time = time.time()
         st.session_state.game_over = False
         st.rerun()
 
+# หน้ากำลังเล่นเกม
 else:
     # คำนวณเวลาที่เหลือ
     elapsed_time = time.time() - st.session_state.start_time
