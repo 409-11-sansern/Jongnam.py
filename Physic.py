@@ -71,7 +71,6 @@ if "start_time" not in st.session_state:
 if "game_over" not in st.session_state:
     st.session_state.game_over = False
 if "shuffled_choices" not in st.session_state:
-    # สุ่มลำดับตัวเลือกเก็บไว้
     st.session_state.shuffled_choices = []
     for q in QUESTIONS:
         choices = q["choices"].copy()
@@ -115,12 +114,11 @@ else:
             st.markdown(f"### {q['title']}")
             st.info(f"💡 คำใบ้: {q['hint']}")
 
-            # ตัวเลือก Radio
             selected = st.radio(
                 "เลือกสูตรที่ถูกต้อง:",
                 options=st.session_state.shuffled_choices[i],
                 key=f"q_{i}",
-                index=None,  # ยังไม่ได้เลือก
+                index=None,
             )
             user_answers.append(selected)
             st.markdown("---")
@@ -148,12 +146,25 @@ else:
 
         st.subheader(f"🏆 คุณได้คะแนนทั้งหมด {score} / 5 คะแนน!")
 
+        # แสดงข้อความประเมินตามคะแนน
+        if score == 5:
+            st.success("🔥 PERFECTO!")
+        elif score == 4:
+            st.success("👏 เก่งมาก")
+        elif score == 3:
+            st.info("🚀 ไปต่อเลย")
+        elif score == 2:
+            st.warning("💪 สู้ๆนะเกือบแล้ว")
+        elif score == 1:
+            st.warning("😅 พยายามอีก")
+        else:
+            st.error("ตั้งใจทบทวนแล้วลองใหม่อีกครั้งนะ!")
+
     # ปุ่มเริ่มใหม่
     if st.button("เล่นใหม่อีกครั้ง 🔄"):
         st.session_state.start_time = None
         st.session_state.game_over = False
 
-        # สุ่มตัวเลือกใหม่
         st.session_state.shuffled_choices = []
         for q in QUESTIONS:
             choices = q["choices"].copy()
