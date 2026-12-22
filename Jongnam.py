@@ -3,7 +3,8 @@ import uuid
 from datetime import date
 import pandas as pd
 import streamlit as st
-
+from streamlit_gsheets import GSheetsConnection
+conn = st.connection("gsheets", type=GSheetsConnection)
 st.set_page_config(
     page_title="ระบบจองคอร์ทบาสเก็ตบอลและจัดทีม 5v5 / 3v3",
     page_icon="🏀",
